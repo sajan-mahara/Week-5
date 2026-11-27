@@ -1,0 +1,373 @@
+/* Import fonts for a clean and modern interface. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/* Set the default appearance of the application. */
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f4f7fb;
+  background: #101827;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apply consistent sizing to all elements. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(52, 90, 145, 0.28),
+      transparent 36rem
+    ),
+    #101827;
+}
+
+button {
+  font: inherit;
+}
+
+/* Main application container. */
+.app-shell {
+  width: min(100% - 32px, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header containing the application title. */
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+/* Small logo displayed beside the title. */
+.brand-mark {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+  color: #101827;
+  background: #b6e3c5;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 1px;
+  color: #8fa1ba;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 27px;
+  line-height: 1.1;
+}
+
+/* Instructions displayed above the board. */
+.intro-copy {
+  text-align: center;
+  margin: 22px 0 24px;
+}
+
+.intro-copy p {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.intro-copy span {
+  color: #91a0b5;
+  font-size: 11px;
+}
+
+/* Arrange the six game rows vertically. */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Arrange five tiles horizontally in every row. */
+.board-row {
+  display: flex;
+  gap: 7px;
+}
+
+/* Default appearance of each letter tile. */
+.tile {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #42516a;
+  border-radius: 9px;
+  background: #1b2739;
+
+  color: #f7f9fc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+
+  transition:
+    background .18s ease,
+    border-color .18s ease,
+    transform .18s ease;
+}
+
+/* Highlight tiles that currently contain letters. */
+.tile.filled {
+  border-color: #8292aa;
+  transform: scale(1.015);
+}
+
+/* Green indicates the correct letter and position. */
+.tile.correct,
+.key.correct {
+  background: #32865e;
+  border-color: #32865e;
+  color: white;
+}
+
+/* Yellow indicates a letter in the wrong position. */
+.tile.present,
+.key.present {
+  background: #b78a35;
+  border-color: #b78a35;
+  color: white;
+}
+
+/* Gray indicates a letter that is not in the answer. */
+.tile.absent,
+.key.absent {
+  background: #465267;
+  border-color: #465267;
+  color: #dce2eb;
+}
+
+/* Display the current attempt number. */
+.attempt-counter {
+  margin: 16px 0 12px;
+  color: #8fa1ba;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+/* Virtual keyboard layout. */
+.keyboard {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Each keyboard row contains its own buttons. */
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Standard keyboard button design. */
+.key {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  padding: 0 3px;
+
+  border: 1px solid #35445b;
+  border-radius: 8px;
+  background: #29364a;
+
+  color: #f5f7fb;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+
+/* Add interaction effects when a key is selected. */
+.key:hover {
+  filter: brightness(1.18);
+}
+
+.key:active {
+  transform: translateY(2px);
+}
+
+/* Make Enter and Backspace wider than letter keys. */
+.key.wide-key {
+  flex: 1.55;
+  font-size: 10px;
+}
+
+/* Footer information. */
+.page-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 28px;
+
+  color: #687991;
+  font-size: 10px;
+}
+
+/* Dark overlay behind the result window. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+
+  display: grid;
+  place-items: center;
+  padding: 20px;
+
+  background: rgba(4, 10, 20, .76);
+  backdrop-filter: blur(5px);
+}
+
+/* Result window displayed after the game ends. */
+.result-modal {
+  width: min(100%, 360px);
+  padding: 30px 25px 25px;
+
+  border: 1px solid #3a4a62;
+  border-radius: 20px;
+  background: #1b293d;
+
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+
+/* Circular icon inside the result window. */
+.result-mark {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 13px;
+  border-radius: 50%;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* Success and failure icon appearances. */
+.result-mark.success {
+  background: rgba(50,134,94,.2);
+  color: #7fe0a9;
+}
+
+.result-mark.failure {
+  background: rgba(183,138,53,.2);
+  color: #f0c66f;
+}
+
+.result-modal h2 {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.result-modal p {
+  margin: 5px 0;
+  color: #aab7c9;
+  font-size: 13px;
+}
+
+.result-modal .answer-line {
+  margin: 17px 0;
+  color: #eaf0f8;
+}
+
+.answer-line strong {
+  color: #9fe0b8;
+  letter-spacing: 2px;
+}
+
+/* Restart button styling. */
+.restart-button {
+  padding: 11px 22px;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: #b6e3c5;
+  color: #132033;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  background: #d0f1da;
+}
+
+/* Adjust the interface for mobile devices. */
+@media (max-width: 420px) {
+
+  .app-shell {
+    width: min(100% - 20px, 560px);
+    padding-top: 20px;
+  }
+
+  .tile {
+    width: 47px;
+    height: 47px;
+    font-size: 21px;
+  }
+
+  .board-row {
+    gap: 6px;
+  }
+
+  .keyboard-row {
+    gap: 3px;
+  }
+
+  .key {
+    height: 44px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .key.wide-key {
+    font-size: 9px;
+  }
+}
